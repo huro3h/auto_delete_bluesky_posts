@@ -53,8 +53,6 @@ def delete_post(session, uri_str)
     collection: 'app.bsky.feed.post',
     rkey:       rkey
   })
-  # deleteRecordはtokenが必要なのでヘッダーを付与する必要がある
-  # Net::HTTPではbodyと別にheaderを渡せないため、手動でリクエストを組む
   uri     = URI("#{BASE_URL}/com.atproto.repo.deleteRecord")
   req     = Net::HTTP::Post.new(uri, 'Content-Type' => 'application/json', 'Authorization' => "Bearer #{session['accessJwt']}")
   req.body = { repo: session['did'], collection: 'app.bsky.feed.post', rkey: rkey }.to_json
